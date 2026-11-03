@@ -26,3 +26,22 @@ jobs:
 
       - name: Scan repository history for secrets
         run: ./gitleaks detect --source . --redact -v --exit-code 1
+
+  sast:
+    name: Code analysis (Semgrep)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Semgrep
+        run: pip install semgrep==1.183.0
+
+      - name: Run Semgrep
+        run: |
+          semgrep scan \
+            --config p/python \
+            --config p/flask \
+            --metrics=off \
+            --error \
+            .
