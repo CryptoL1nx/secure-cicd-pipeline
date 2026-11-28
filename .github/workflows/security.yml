@@ -45,7 +45,8 @@ jobs:
             --metrics=off \
             --error \
             .
-sca:
+
+  sca:
     name: Dependency scan (pip-audit)
     runs-on: ubuntu-latest
     steps:
@@ -57,4 +58,3 @@ sca:
 
       - name: Audit dependencies
         run: pip-audit -r requirements.txt
-  
