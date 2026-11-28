@@ -45,3 +45,16 @@ jobs:
             --metrics=off \
             --error \
             .
+sca:
+    name: Dependency scan (pip-audit)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install pip-audit
+        run: pip install pip-audit==2.9.0
+
+      - name: Audit dependencies
+        run: pip-audit -r requirements.txt
+  
